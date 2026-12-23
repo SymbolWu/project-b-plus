@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: ${DOCUMENT_PARSER_POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_DB: document_parser
+      POSTGRES_USER: document_parser
+      POSTGRES_PASSWORD: local-document-parser
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "document_parser", "-d", "document_parser"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build:
+      context: ../..
+      dockerfile: infra/document-parser/Dockerfile
+      args:
+        NODE_IMAGE: ${DOCUMENT_PARSER_NODE_IMAGE:-node:24.13.0-bookworm-slim}
+    environment:
+      DOCUMENT_PARSER_DATABASE_URL: postgresql://document_parser:local-document-parser@postgres:5432/document_parser
+    ports:
+      - "127.0.0.1:${DOCUMENT_PARSER_PORT:-8080}:3000"
+    volumes:
+      - originals_data:/data/originals
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+volumes:
+  postgres_data:
+  originals_data:

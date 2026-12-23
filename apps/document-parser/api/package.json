@@ -1,0 +1,36 @@
+{
+  "name": "@project-b-plus/document-parser-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "parse": "node src/cli.ts",
+    "test": "pnpm run build && node --test test/*.test.ts test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "pnpm run build && node dist/server.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "pg": "8.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "@types/pg": "8.20.0"
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ]
+}
