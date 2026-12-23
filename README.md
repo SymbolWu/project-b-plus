@@ -1,6 +1,6 @@
 # Project B+ Monorepo
 
-面向企业文档处理的能力工作台及行业应用。现阶段包含 pnpm workspace 配置、预留目录和项目总案。各应用从对应阶段开始添加自己的代码和依赖。
+面向企业文档处理的能力工作台及行业应用。当前文档解析能力已完成四轮开发与独立部署验证，包括 DOCX 解析、上传预览、证据定位、版本持久化和并发失败恢复。其他能力按项目总案逐步开发。
 
 ## 应用
 
@@ -30,12 +30,28 @@
 
 应用各自管理业务状态与数据库迁移。单应用测试放在对应应用内，跨应用验收放在 `tests/e2e`，部署配置放在 `infra`。
 
-## 第一个开发任务
+## 当前开发与运行
 
-先完成[第 001 轮任务卡](docs/projects/document-parser/iterations/001-extract-docx-paragraphs.md)。用一份合成 DOCX 在本地验证正文解析，再依次做上传、预览和定位、版本存储与独立部署。
+[当前进度与交接](docs/STATUS.md)记录已验证的四轮任务、学习反馈和后续路线。第 004 轮的学习重点是数据库事务、并发、幂等、文件版本、持久化和部署。
+
+从仓库根目录运行以下命令，使用 Docker Compose 启动文档解析应用及 PostgreSQL。
+
+```sh
+docker compose -f infra/document-parser/compose.yaml up -d --build --wait
+```
+
+在浏览器打开 http://127.0.0.1:8080，选择 `packages/test-fixtures/document-parser/` 中的合成 DOCX。遇到基础镜像下载问题、需要本地开发或运行 SQL 自检时，参考[第 004 轮任务卡](docs/projects/document-parser/iterations/004-file-versions-and-deployment.md)。
+
+本地开发使用 Node.js 24 和项目指定版本的 pnpm。从根目录安装依赖。
+
+```sh
+pnpm install --frozen-lockfile
+```
+
+各轮测试、启动命令和设计决定见[文档解析迭代索引](docs/projects/document-parser/README.md)。
 
 ## 文档
 
-[文档索引](docs/README.md)包含学习指南、任务卡模板和各应用的迭代入口。
+[文档索引](docs/README.md)包含学习指南、知识笔记、任务卡模板和各应用的迭代入口。
 
-[Project B+ 项目总案 v0.7](<docs/Project B+ 项目总案.md>) 是从规划仓库复制的原文。文中的跨项目相对链接可在[原规划仓库里的总案](<../recent-plan/Project B+/Project B+ 项目总案.md>)中访问。
+[Project B+ 项目总案 v0.7](<docs/Project B+ 项目总案.md>) 记录产品矩阵和技术路线，来源于独立的职业规划仓库。新 Codex 项目对话从[当前进度与交接](docs/STATUS.md)恢复上下文。

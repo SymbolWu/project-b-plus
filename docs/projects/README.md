@@ -4,7 +4,7 @@
 
 | 应用 | 文档目录 | 当前状态 |
 | --- | --- | --- |
-| 文档解析 | [document-parser](document-parser/README.md) | 第 004 轮实现与部署已验证，待学习自检 |
+| 文档解析 | [document-parser](document-parser/README.md) | 第 004 轮实现与部署已验证，学习者进入后端概念和自检阶段 |
 | AI 校对 | [ai-proofreading](ai-proofreading/) | 待开始 |
 | 人工复核 | [human-review](human-review/) | 待开始 |
 | 能力工作台入口 | [workbench](workbench/) | 待开始 |

@@ -2,6 +2,8 @@
 
 2026 年 12 月 3 日 · v0.7 · 整合稿
 
+本页从职业规划仓库复制，关联规划链接指向当时的源版本。当前实现状态与后续决策见[进度和交接](STATUS.md)。 [规划源文档](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/Project%20B%2B/Project%20B%2B%20%E9%A1%B9%E7%9B%AE%E6%80%BB%E6%A1%88.md)
+
 **B+ 是企业产品和职业练习的主线。** 先做三个可独立交付的工作台能力，依次是文档解析、AI 校对、人工复核。用它们组装第一个医药译审产品，再用银行资料外发脱敏验证跨行业复用。A、H、FlowDesk 和 FlowForge 中可迁移的全栈与 AI 练习统一安排在 B+。
 
 第一轮只围绕**一份合成 DOCX**，完成上传、解析、定位、导出和独立部署。前期用公开模板及合成样例推进，真实从业者访谈和试用放在后期。
@@ -120,7 +122,7 @@ React + TypeScript 做工作台，NestJS 做应用入口、权限与事务，Pos
 
 ### 5.3 FlowForge 取舍
 
-优先做状态持久化、节点输入输出、条件分支、人工等待、恢复、版本和执行记录。先在医药固定状态机里把这些用例练扎实。银行脱敏加入成品复检，作为第二条流程验证复用。多页 OCR 的拆分、汇总、局部失败放在扫描阶段。外部系统对接先用一个模拟下游接收「审定稿已生成」事件，练服务身份、重试、事件去重及回查。 [FlowForge 执行引擎方案](<../flow-forge/FlowForge工作流平台项目方案.md>)
+优先做状态持久化、节点输入输出、条件分支、人工等待、恢复、版本和执行记录。先在医药固定状态机里把这些用例练扎实。银行脱敏加入成品复检，作为第二条流程验证复用。多页 OCR 的拆分、汇总、局部失败放在扫描阶段。外部系统对接先用一个模拟下游接收「审定稿已生成」事件，练服务身份、重试、事件去重及回查。 [FlowForge 执行引擎方案](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/flow-forge/FlowForge%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%B9%B3%E5%8F%B0%E9%A1%B9%E7%9B%AE%E6%96%B9%E6%A1%88.md)
 
 流程设计器、通用 DAG、动态插件、连接器市场、Record Store 和售卖授权属于后续平台选题。出现多个实际流程频繁变化、业务方需要自行发布配置，或长流程中的定时与协调明显增多时，再比较固定状态机、受限模板和成熟引擎的开发及运维成本。可以先把待办、当前步骤和执行历史做成运行视图。 [Camunda 流程版本管理](https://docs.camunda.io/docs/components/best-practices/operations/versioning-process-definitions/) · [Temporal 持久执行](https://docs.temporal.io/durable-execution)
 
@@ -163,14 +165,14 @@ React + TypeScript 做工作台，NestJS 做应用入口、权限与事务，Pos
 
 ## 7. 学习归属与后期验证
 
-- **文件与后台处理。** A 的大文件、对象存储和派生预览练习放到 B+ 的医药资料包与银行扫描件。家庭影像的媒体转码仍可作为个人产品方向。 [Project A 文件与媒体处理](<../Project A · 家庭影像与素材协作平台.md#7-核心后端难点>)
-- **多模态、排序和反馈。** H 的图片识别用银行 PDF 表格、复选框和区域证据来练。检索排序放到医药术语查证，用户反馈用审校接受、改写、驳回、补录的记录来练。 [Project H AI 能力规划](<../Project H · AI 智能穿搭应用.md#3-重点学习的-ai-能力>)
-- **事务、并发和运行。** FlowDesk 的事务与并发练习移到竞争认领、审批回滚、重复派发与批量任务。FlowForge 的运行时放进译审和银行流程。每项练习留一条异常测试、一份设计取舍，并亲自完成独立部署和排障。 [FlowDesk 事务与并发训练](<../FlowDesk 企业级全栈项目规划.md#05-专题训练-a事务并发幂等>)
+- **文件与后台处理。** A 的大文件、对象存储和派生预览练习放到 B+ 的医药资料包与银行扫描件。家庭影像的媒体转码仍可作为个人产品方向。 [Project A 文件与媒体处理](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/Project%20A%20%C2%B7%20%E5%AE%B6%E5%BA%AD%E5%BD%B1%E5%83%8F%E4%B8%8E%E7%B4%A0%E6%9D%90%E5%8D%8F%E4%BD%9C%E5%B9%B3%E5%8F%B0.md#7-%E6%A0%B8%E5%BF%83%E5%90%8E%E7%AB%AF%E9%9A%BE%E7%82%B9)
+- **多模态、排序和反馈。** H 的图片识别用银行 PDF 表格、复选框和区域证据来练。检索排序放到医药术语查证，用户反馈用审校接受、改写、驳回、补录的记录来练。 [Project H AI 能力规划](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/Project%20H%20%C2%B7%20AI%20%E6%99%BA%E8%83%BD%E7%A9%BF%E6%90%AD%E5%BA%94%E7%94%A8.md#3-%E9%87%8D%E7%82%B9%E5%AD%A6%E4%B9%A0%E7%9A%84-ai-%E8%83%BD%E5%8A%9B)
+- **事务、并发和运行。** FlowDesk 的事务与并发练习移到竞争认领、审批回滚、重复派发与批量任务。FlowForge 的运行时放进译审和银行流程。每项练习留一条异常测试、一份设计取舍，并亲自完成独立部署和排障。 [FlowDesk 事务与并发训练](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/FlowDesk%20%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%85%A8%E6%A0%88%E9%A1%B9%E7%9B%AE%E8%A7%84%E5%88%92.md#05-%E4%B8%93%E9%A2%98%E8%AE%AD%E7%BB%83-a%E4%BA%8B%E5%8A%A1%E5%B9%B6%E5%8F%91%E5%B9%82%E7%AD%89)
 - **面试作品。** 保存一项独立能力演示、一条行业端到端流程、一份 AI 评测对比和一个失败恢复实验。后端成果留表关系、API 契约与部署记录。遇到慢查询时，用查询计划和改动前后的读数记录取舍。实测指标标明数据规模及测试环境。业务经历按自己负责的范围讲，自研作品按自己完成的实现讲。可靠后端、任务状态、重试、人机协同和 AI 评测可以与这些公开岗位要求对照。 [腾讯全栈岗位](https://careers.tencent.com/jobdesc.html?postId=2074485451019956224) · [Kirin Agent 平台岗位](https://jobs.ashbyhq.com/Kirin/72245ec9-a742-4b0e-a420-f94f23e051aa/) · [诺华 AI Engineer 岗位](https://www.novartis.com/cz-en/careers/career-search/job/details/req-10093342-ai-engineer)
 
 后期医药侧访谈重点是哪些错误会卡交付、谁能确认最终版本、如何处理返工。金融侧可以请家人描述一类熟悉的业务，关注材料清单、常见退件、交付权限与工时。试用使用允许使用的样例，记录人工处理时间与返工原因，再决定哪项候选能力最值得优先独立发布。
 
 ## 8. 关联规划
 
-- [Project B 原版](<../Project B · AI 智能文档处理平台.md>) · 批量文档处理的初始设想。
-- [长期职业发展路线](<../长期职业发展路线.md>) · 本轮以 B+ 承接其中的全栈交付和 AI 应用目标。原来在 FlowDesk 规划的数据库、审批、并发和部署练习用 B+ 案例完成。
+- [Project B 原版](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/Project%20B%20%C2%B7%20AI%20%E6%99%BA%E8%83%BD%E6%96%87%E6%A1%A3%E5%A4%84%E7%90%86%E5%B9%B3%E5%8F%B0.md) · 批量文档处理的初始设想。
+- [长期职业发展路线](https://github.com/SymbolWu/recent-plan/blob/294d26ee277eb93507117204bcb9b628b291dfab/%E9%95%BF%E6%9C%9F%E8%81%8C%E4%B8%9A%E5%8F%91%E5%B1%95%E8%B7%AF%E7%BA%BF.md) · 本轮以 B+ 承接其中的全栈交付和 AI 应用目标。原来在 FlowDesk 规划的数据库、审批、并发和部署练习用 B+ 案例完成。
