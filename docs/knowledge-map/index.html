@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全栈与 Agent 知识地图 · Project B+</title>
+<style>
+:root{--ink:#1c2c39;--muted:#576b77;--green:#006955;--line:#dce4e4;--bg:#f5f7f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--green);text-decoration:underline}
+button,input{font:inherit;color:inherit}
+button,label,input[type=checkbox]{cursor:pointer}
+input{accent-color:var(--green)}
+button{border:0;border-radius:6px;background:none;padding:6px 13px}
+button:hover{background:#e9f1ed}
+button[aria-pressed=true]{background:#dbede6;color:var(--green);font-weight:650}
+aside{background:#152f37;color:#d9e6e8;position:fixed;inset:0 auto 0 0;width:254px;padding:32px 17px 20px;overflow:auto}
+.brand{display:flex;gap:13px;align-items:center;font-size:19px;font-weight:650;letter-spacing:.03em;margin:0 8px 35px}
+.brand b{display:grid;place-items:center;width:40px;height:40px;color:#153936;background:#97e3be;border-radius:12px}
+aside small{color:#a5c1c2;display:block;letter-spacing:.12em;margin:26px 12px 10px;font-size:12px}
+aside a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:7px;font-size:14px}
+aside a:hover,aside a.current{background:#28505a;color:white;text-decoration:none}
+aside a.current{box-shadow:inset 3px 0 #93dbbb}
+aside a b{font:600 14px ui-monospace,monospace;color:#92dfbe}
+aside footer{border-top:1px solid #34505a;margin:26px 8px 0;padding-top:18px;color:#c8dfe1;font-size:13px}
+#storage{font-size:12px;color:#abc3c6;margin:6px 0}
+progress{display:block;width:100%;accent-color:#97e3be;height:7px;margin:10px 0}
+main{margin-left:254px}
+header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1220px;margin:auto;padding:0 clamp(20px,4vw,65px)}
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:17px}
+.search{display:flex;align-items:center;flex:1;min-width:245px;background:var(--bg);padding:7px 12px;gap:8px;border:1px solid #d4dfde;border-radius:9px}
+.search:focus-within{outline:2px solid #478b7e}
+.search input{width:100%;border:none;outline:none;background:none;min-width:0}
+.filters{display:flex;align-items:center;gap:1px;font-size:14px}
+.filters label{margin-left:10px;white-space:nowrap}
+#content{padding-block:30px 65px}
+h1{margin:6px 0;font-size:clamp(24px,2.25vw,34px);letter-spacing:-.03em;line-height:1.4}
+h2{margin:0;font-size:18px;line-height:1.45}
+.hint,.crumb{font-size:14px;color:var(--muted);margin:6px 0 18px}
+.crumb{margin:0 0 8px;color:var(--green);font-size:13px;font-weight:550}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+article{border:1px solid var(--line);border-radius:12px;background:white;padding:20px 23px;min-width:0}
+article+article{margin-top:17px}
+.grid article{margin:0}
+.code{color:var(--green);font:600 14px ui-monospace,monospace;letter-spacing:.02em;margin-right:10px}
+.grid h2{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.grid h2 b{background:#e0efe9;border-radius:7px;text-align:center;padding:7px 0;width:33px;margin:0}
+.grid h2 small{margin-left:auto;white-space:nowrap;font-size:12px;font-weight:500;color:var(--muted)}
+.branch{border-left:1px solid #cbded7;margin-left:16px}
+.branch a{display:flex;align-items:center;padding:4px 0;font-size:14px}
+.branch a:before{content:"";width:15px;border-top:1px solid #cbded7;margin-right:10px}
+.branch .code{font-weight:400;color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:minmax(110px,17%) 1fr;gap:12px;padding:14px 0;border-top:1px solid #e7ebea}
+.row:first-of-type{margin-top:15px}
+.row strong{padding-top:4px;overflow-wrap:anywhere}
+.line{display:flex;gap:7px;align-items:baseline}
+.line+.line{margin-top:6px}
+.tag{font-size:12px;color:#086751;background:#e1f4e9;padding:2px 7px;border-radius:5px;white-space:nowrap;font-weight:600}
+.t1{background:#e9effc;color:#3d5995}
+.t2{background:#f2eee7;color:#77582c}
+.items{display:flex;flex-wrap:wrap;gap:2px 5px;min-width:0}
+.items label{display:flex;align-items:baseline;gap:6px;border-radius:5px;padding:3px 7px;font-size:14px;overflow-wrap:anywhere}
+.items label:hover{background:#edf4f1}
+.items input{margin:0;flex:none;align-self:center}
+.items label:has(:checked){color:#517467;background:#f0f6f2}
+.more{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
+.more a,.path a{color:var(--green)}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;color:#647a7a}
+.path a{background:#edf5f1;padding:5px 9px;border-radius:6px;font-size:14px}
+#mobile{display:none}
+@media(max-width:1100px){header .wrap{gap:7px}.filters button{padding-inline:9px}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}}
+@media(max-width:780px){
+aside{position:static;width:100%;padding:13px 16px}
+.brand{margin:0 0 10px;font-size:16px}.brand b{width:32px;height:32px}
+aside footer{margin:8px 0 0;padding:0;border:0;font-size:12px}
+#storage{display:inline;margin-left:8px}
+aside nav,progress{display:none}
+#mobile{display:block;background:#244850;color:white;border:1px solid #517179;padding:8px;font:inherit;border-radius:6px;width:100%}
+main{margin:0}.wrap{padding-inline:14px}header .wrap{padding-block:10px}
+.search{min-width:100%}.filters{font-size:13px;width:100%;justify-content:space-between}.filters label{margin:0}.filters button{padding:5px 7px}
+article{padding:15px}#content{padding-top:16px}.line{gap:3px}.items label{padding:4px}.grid h2{font-size:16px}.grid h2 small{display:none}
+}
+</style>
+<aside>
+  <div class="brand"><b>B+</b>全栈与 Agent</div>
+  <nav id="nav" aria-label="知识分区"></nav>
+  <select id="mobile" aria-label="选择大类"></select>
+  <footer><span id="count"></span><progress id="progress"></progress><span id="storage">自评仅保存在本机浏览器</span></footer>
+</aside>
+<main>
+<header><div class="wrap">
+  <label class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#456667" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input id="query" type="search" aria-label="全局搜索" placeholder="搜索全部知识点，如 Loader、幂等、MCP"></label>
+  <div class="filters"><span id="levels"></span><label><input type="checkbox" id="todo"> 只看未勾选</label></div>
+</div></header>
+<div class="wrap" id="content"></div>
+</main>
+<script id="atlas" type="application/json">{"domains":[{"code":"A","name":"计算机基础与编程语言","topics":[{"id":"A01","title":"数据结构与算法","rows":[["复杂度",["时间复杂度","空间复杂度","Big O"],["均摊复杂度","递归深度"],["主定理"]],["线性结构",["数组","链表","栈","队列","哈希表","集合"],["双端队列","环形缓冲区"],["跳表"]],["树与图",["树","图","DFS","BFS"],["堆","优先队列","拓扑排序","前缀树"],["并查集","最短路径"]],["算法",["排序","二分查找","递归","双指针"],["滑动窗口","分治","贪心","动态规划","回溯"],["布隆过滤器","近似算法"]]],"links":["D03","E04","G06"]},{"id":"A02","title":"操作系统与 Linux","rows":[["执行",["进程","线程","上下文切换","信号","退出码"],["调度","进程树","守护进程"],["用户态与内核态","系统调用"]],["资源",["CPU","内存","磁盘","文件描述符"],["虚拟内存","页缓存","交换空间","OOM"],["NUMA","内存映射 mmap"]],["文件与命令",["路径","权限","环境变量","管道","重定向","Shell","grep","curl"],["硬链接","软链接","inode","chmod","ps","top","lsof","ss","jq"],["strace","ulimit"]],["I/O",["同步与异步","阻塞与非阻塞","缓冲区"],["多路复用","epoll","kqueue"],["零拷贝","io_uring"]]],"links":["C01","E01","F05"]},{"id":"A03","title":"网络与互联网","rows":[["寻址",["IP","端口","域名","DNS","localhost"],["IPv4 / IPv6","子网","CIDR","NAT","路由"],["ARP","BGP"]],["传输",["TCP","UDP","三次握手","连接关闭","超时"],["重传","流量控制","拥塞控制","连接复用"],["QUIC","TIME_WAIT"]],["加密连接",["HTTPS","TLS","证书链","域名校验"],["握手","SNI","mTLS"],["ALPN","会话恢复"]],["流量路径",["代理","反向代理","负载均衡"],["CDN","网关","VPN","正向代理"],["四层与七层转发"]]],"links":["C04","C05","F01"]},{"id":"A04","title":"数据表示与序列化","rows":[["文本",["字节","字符","Unicode","UTF-8","转义","正则表达式"],["码点","字素簇","BOM","Unicode 规范化"],["编码探测"]],["格式",["JSON","XML","CSV","YAML","Base64"],["JSONL","二进制","压缩","流式解析"],["Protobuf","Avro","Parquet"]],["数值与时间",["浮点精度","十进制定点数","时间戳","时区","UTC","ISO 8601"],["夏令时","单调时钟","大整数"],["字节序","闰秒"]]],"links":["G01","C04","H03"]},{"id":"A05","title":"JavaScript","rows":[["语言",["类型与转换","作用域","闭包","原型链","this","解构","拷贝与引用"],["属性描述符","Proxy","Reflect","Symbol"],["引擎优化","隐藏类"]],["异步",["事件循环 Event Loop","宏任务","微任务","Promise","async/await","错误传播"],["异步迭代器","Generator","AbortController"],["弱引用","终结器"]],["模块",["ESM","CommonJS","静态导入","动态 import"],["循环依赖","模块缓存","exports 字段"],["双包风险"]]],"links":["B02","C01","E01"]},{"id":"A06","title":"TypeScript","rows":[["类型设计",["接口","类型别名","联合类型","交叉类型","泛型","类型收窄","可辨识联合"],["类型守卫","重载","结构类型","satisfies"],["型变","品牌类型"]],["类型运算",["keyof","typeof","索引访问","Partial","Pick","Omit","Record"],["条件类型","映射类型","infer","模板字面量类型"],["递归类型"]],["工程",["strict","unknown","never","空值检查","类型擦除","运行时校验"],["tsconfig","声明文件","模块解析","装饰器"],["Project References","编译器 API"]]],"links":["B04","C02","H03"]},{"id":"A07","title":"Python","rows":[["语言",["集合与推导式","函数与类","异常","迭代器","生成器","上下文管理器"],["装饰器","dataclass","枚举","类型注解","Protocol"],["描述符","元类"]],["异步",["协程","asyncio","await","Task","异步上下文"],["TaskGroup","线程池","进程池","取消传播","ContextVar"],["GIL","事件循环策略"]],["环境",["venv","pip","requirements.txt","pyproject.toml","uv","锁文件"],["Poetry","Ruff","mypy","包导入路径"],["wheel","构建后端"]]],"links":["C03","D04","I08"]},{"id":"A08","title":"编程范式与工程协作","rows":[["设计",["模块边界","纯函数","副作用","组合与继承","依赖注入","错误处理"],["SOLID","不可变数据","控制反转","函数式编程"],["元编程","领域专用语言 DSL"]],["常见模式",["工厂","策略","适配器","观察者"],["门面 Facade","装饰器","责任链","命令模式","单例"],["访问者","状态模式"]],["Git",["工作区","暂存区","提交","分支","合并","冲突","diff","代码评审"],["rebase","cherry-pick","revert","stash","tag","bisect"],["reflog","worktree","子模块"]]],"links":["B07","E02","F04"]}]},{"code":"B","name":"Web 前端与构建工具","topics":[{"id":"B01","title":"HTML 与 CSS","rows":[["HTML",["语义标签","表单","原生校验","资源加载","文档结构"],["图片响应式","媒体标签","iframe"],["Web Components","Shadow DOM"]],["CSS 基础",["选择器","优先级","层叠","继承","盒模型","定位","层叠上下文"],["CSS 变量","伪类与伪元素","过渡与动画"],["层叠层","Houdini"]],["布局",["Flexbox","Grid","响应式","媒体查询","溢出与滚动"],["容器查询","逻辑属性","移动端适配","暗色模式"],["打印样式"]]],"links":["B02","B05","B08"]},{"id":"B02","title":"浏览器与 Web API","rows":[["渲染",["DOM","CSSOM","渲染树","布局","绘制","合成","重排与重绘"],["关键渲染路径","进程与线程","requestAnimationFrame"],["合成层","GPU 加速"]],["事件",["捕获与冒泡","事件委托","默认行为","防抖","节流"],["IntersectionObserver","ResizeObserver","MutationObserver"],["事件循环调度优先级"]],["数据",["Fetch","FormData","Blob","File","URL","Cookie","localStorage","sessionStorage"],["IndexedDB","Cache Storage","ReadableStream"],["OPFS","跨标签页通信"]],["后台",["主线程","长任务"],["Web Worker","Service Worker","离线缓存"],["PWA","WebAssembly"]]],"links":["A05","B08","F01"]},{"id":"B03","title":"React","rows":[["组件",["JSX","Props","State","单向数据流","条件渲染","列表与 key","受控组件"],["组合模式","Context","Portal","错误边界"],["协调算法","Fiber"]],["Hooks",["useState","useEffect","依赖数组","清理函数","useRef","自定义 Hook"],["useReducer","useMemo","useCallback","useLayoutEffect"],["useSyncExternalStore"]],["更新",["渲染与提交","批量更新","状态快照","不可变更新"],["StrictMode","Suspense","lazy","Transition"],["并发渲染调度","React Compiler"]],["其他框架",[],["Vue 响应式","组合式 API","单文件组件 SFC"],["Angular","Svelte","Solid"]]],"links":["B04","B05","F03"]},{"id":"B04","title":"状态、路由与全栈渲染","rows":[["状态",["本地状态","共享状态","服务端状态","URL 状态","派生状态"],["Redux Toolkit","Zustand","TanStack Query","缓存失效","乐观更新"],["状态机驱动 UI"]],["路由",["History API","路由参数","嵌套路由","路由守卫"],["React Router","数据加载器","错误页面"],["文件系统路由"]],["渲染",["SPA","CSR","SSR","Hydration"],["Next.js","SSG","ISR","React Server Components","Server Actions"],["边缘渲染","流式 SSR"]]],"links":["C04","B08","I09"]},{"id":"B05","title":"产品界面与交互","rows":[["组件体系",["组件 API","表单联动","校验","表格","分页","上传进度"],["设计令牌","主题","Storybook","组件文档"],["低代码表单"]],["体验",["加载态","空态","错误态","重试","取消","离开保护","键盘导航","焦点管理"],["无障碍 a11y","ARIA","国际化 i18n","时区展示"],["双向文本","屏幕阅读器测试"]],["富交互",["文本高亮","滚动定位","文件预览"],["虚拟列表","拖拽","富文本","Markdown","图表","SVG","Canvas"],["WebGL","WebGPU","协同光标"]],["文档协作",["双栏比对","选区与批注","撤销与重做"],["Range","Selection","虚拟滚动定位"],["ProseMirror","协同编辑"]]],"links":["I09","G02","F03"]},{"id":"B06","title":"Webpack","rows":[["模块打包",["Entry 入口","Output 输出","Module 模块","依赖图","Chunk","Bundle"],["Resolve","Alias","Mode","Runtime","Asset Modules"],["模块联邦 Module Federation"]],["Loader 加载器",["module.rules","test","use","执行顺序","babel-loader","css-loader","style-loader"],["ts-loader","sass-loader","options","Loader Context"],["pitch","编写 Loader"]],["Plugin 插件",["plugins 配置","HtmlWebpackPlugin","DefinePlugin"],["MiniCssExtractPlugin","Compiler","Compilation","生命周期钩子"],["Tapable","自定义 Plugin"]],["优化与开发",["Tree Shaking","Code Splitting","Source Map","HMR"],["SplitChunks","contenthash","持久化缓存","devServer"],["Bundle Analyzer","运行时代码拆分"]]],"links":["B07","A05","B08"]},{"id":"B07","title":"前端工具链与 Monorepo","rows":[["包管理",["npm","pnpm","package.json","脚本","语义化版本 SemVer","锁文件","依赖分类"],["peerDependencies","Workspace","软链接","幽灵依赖"],["Yarn PnP","私有包仓库"]],["Vite",["开发服务器","ESM","HMR","环境变量","代理","构建产物"],["插件钩子","依赖预构建","库模式","静态资源路径"],["Rollup","Rolldown","esbuild","Rspack"]],["编译",["转译与类型检查","Babel","Polyfill","浏览器兼容"],["AST","SWC","PostCSS","Sass","CSS Modules","Tailwind CSS"],["编译器插件"]],["协作",["Monorepo","共享类型","ESLint","Prettier"],["依赖边界","Changesets","增量构建","Git Hooks"],["Nx","Turborepo","微前端"]]],"links":["B06","A06","F04"]},{"id":"B08","title":"性能、可发现性与多端","rows":[["性能",["首屏","懒加载","请求瀑布","浏览器缓存","资源压缩","性能面板"],["LCP","INP","CLS","TTFB","预加载","图片优化","内存泄漏"],["真实用户监控 RUM","性能预算"]],["SEO",["标题与元信息","语义结构"],["站点地图","robots.txt","canonical","结构化数据"],["爬虫渲染"]],["多端",[],["移动端 Web","WebView","JS Bridge","小程序"],["React Native","Flutter","Electron","Tauri"]]],"links":["C04","F07","B02"]}]},{"code":"C","name":"后端服务与接口","topics":[{"id":"C01","title":"Node.js 运行时","rows":[["执行",["事件循环","异步 I/O","阻塞操作","未处理拒绝","进程退出"],["libuv 线程池","nextTick","setImmediate","事件循环阶段"],["V8 堆快照","垃圾回收策略"]],["标准库",["Buffer","fs","path","http","process","EventEmitter","环境变量"],["Stream","pipeline","背压","子进程","worker_threads"],["Cluster","原生扩展"]],["运行管理",["启动参数","信号处理","优雅关闭"],["AsyncLocalStorage","连接释放","CPU Profiling"],["诊断报告"]]],"links":["A02","A05","E01"]},{"id":"C02","title":"NestJS","rows":[["应用装配",["Module","Controller","Provider","Service","依赖注入","配置","启动入口"],["自定义 Provider","作用域","生命周期","动态模块"],["反射元数据","循环依赖处理"]],["请求链",["Middleware","Guard","Interceptor","Pipe","Exception Filter","DTO"],["执行上下文","自定义装饰器","全局注册","参数转换"],["请求作用域成本"]],["集成",["路由","文件上传","请求验证","状态码映射"],["Express","Fastify","OpenAPI","健康检查","TestingModule"],["微服务传输层"]]],"links":["C01","C04","D04"]},{"id":"C03","title":"FastAPI 与 Python 服务","rows":[["服务",["FastAPI","APIRouter","路径与查询参数","Depends","HTTPException"],["Starlette","ASGI","Uvicorn","lifespan","中间件"],["WSGI","进程管理"]],["模型",["Pydantic","BaseModel","请求校验","响应模型","序列化"],["Field","Validator","Settings","泛型模型","JSON Schema"],["自定义类型适配"]],["并发",["异步端点","同步阻塞","HTTPX","超时","连接复用"],["StreamingResponse","BackgroundTasks","依赖清理","AnyIO"],["异步测试传输层"]],["其他生态",[],[],["Django","Flask","Spring Boot","Go net/http","ASP.NET Core"]]],"links":["A07","C04","D04"]},{"id":"C04","title":"HTTP 与 API 设计","rows":[["HTTP",["方法","状态码","请求头","响应头","Content-Type","Cookie","重定向","Keep-Alive"],["HTTP/1.1","HTTP/2","HTTP/3","内容协商","压缩"],["队头阻塞","服务端推送"]],["缓存",["Cache-Control","ETag","条件请求","304"],["Last-Modified","Vary","共享缓存"],["stale-while-revalidate"]],["REST",["资源建模","参数校验","错误码","分页","过滤","排序","幂等性"],["游标分页","版本兼容","批量接口","限流响应","请求 ID"],["HATEOAS"]],["契约",["OpenAPI","Swagger","输入输出 Schema","空值与缺失字段"],["客户端生成","枚举演进","破坏性变更"],["GraphQL","gRPC","JSON-RPC","SOAP"]]],"links":["A03","C05","F01"]},{"id":"C05","title":"实时通信与事件流","rows":[["SSE",["text/event-stream","EventSource","事件 ID","增量消息","心跳","重连"],["Last-Event-ID","Fetch 流","游标续传","代理缓冲"],["多路复用","慢消费者"]],["WebSocket",["握手","双向消息","连接认证","断线重连"],["Ping/Pong","房间广播","连接保活","跨实例分发"],["二进制帧","WebRTC"]],["可靠交互",["轮询","顺序号","去重","终态","取消"],["长轮询","事件回放","背压","乱序重组"],["实时协同 CRDT","OT"]],["消息协议",["事件类型","增量载荷","终止标记"],["消息版本","协议兼容"],["Socket.IO","MQTT"]]],"links":["D05","I09","E04"]},{"id":"C06","title":"文件与外部集成","rows":[["上传下载",["multipart/form-data","MIME","文件头","大小限制","流式下载","Content-Disposition"],["分片上传","断点续传","Range","校验和","预签名 URL"],["客户端直传","断点合并"]],["服务调用",["HTTP 客户端","超时","错误映射","重试边界","请求关联"],["连接池","代理配置","SDK 封装","供应商适配"],["协议转换"]],["连接器",["Webhook","回调验签","重复事件","事件订阅"],["第三方 OAuth","增量同步","同步游标","飞书集成","邮件通知"],["API 聚合 BFF","插件市场"]]],"links":["D06","E03","I03"]}]},{"code":"D","name":"数据库、缓存与存储","topics":[{"id":"D01","title":"数据建模","rows":[["关系模型",["实体","字段","主键","外键","唯一约束","非空","检查约束","默认值"],["范式","反范式","候选键","复合键"],["函数依赖"]],["业务关系",["一对一","一对多","多对多","中间表","ER 图","业务唯一键"],["自然键与代理键","软删除","版本表","快照","审计表"],["双时态建模"]],["类型",["整数","文本","布尔","日期时间","UUID","NULL","金额精度"],["JSONB","数组","枚举","时区时间戳"],["自定义类型"]]],"links":["D02","D04","E02"]},{"id":"D02","title":"SQL 与 PostgreSQL","rows":[["读写",["SELECT","INSERT","UPDATE","DELETE","WHERE","ORDER BY","LIMIT","RETURNING"],["UPSERT","ON CONFLICT","批量写入","COPY"],["MERGE"]],["查询",["JOIN","GROUP BY","HAVING","聚合函数","子查询","DISTINCT"],["CTE","窗口函数","UNION","EXISTS","NULL 语义"],["递归查询","LATERAL"]],["结构",["DDL","DML","建表","改表","Schema","参数化查询"],["角色授权","视图","序列","JSONB 操作"],["触发器","存储过程","物化视图"]]],"links":["D01","D03","D07"]},{"id":"D03","title":"索引与查询优化","rows":[["索引",["B-tree","唯一索引","联合索引","索引列顺序"],["覆盖索引","部分索引","表达式索引","选择性"],["GIN","GiST","BRIN"]],["执行计划",["EXPLAIN","EXPLAIN ANALYZE","顺序扫描","索引扫描","慢查询"],["估算行数与实际行数","Buffers","排序","过滤","统计信息"],["Hash Join","Merge Join","Nested Loop"]],["优化",["N+1","深分页","批量查询","限制返回列"],["游标分页","VACUUM","ANALYZE","锁等待"],["表膨胀","分区裁剪"]]],"links":["A01","D02","F07"]},{"id":"D04","title":"ORM、连接与迁移","rows":[["连接",["连接池","同一连接事务","连接释放","参数绑定","连接超时"],["池容量","空闲连接","语句超时","断线恢复"],["PgBouncer"]],["数据访问",["原生 SQL","node-postgres pg","Repository","实体映射"],["SQLAlchemy","Session","flush","惰性加载","预加载"],["Prisma","TypeORM","Drizzle"]],["迁移",["迁移脚本","迁移记录","升级顺序","数据回填","回滚方案"],["Alembic","revision","heads","迁移锁","空库与旧库验证"],["多分支合并","在线变更"]]],"links":["C02","C03","D07"]},{"id":"D05","title":"Redis 与缓存","rows":[["结构",["Key","String","Hash","List","Set","Sorted Set","TTL"],["原子操作","Pipeline","事务","Lua 脚本"],["Bitmap","HyperLogLog"]],["策略",["Cache Aside","缓存键","过期","主动失效","缓存一致性"],["缓存穿透","击穿","雪崩","热点 Key","淘汰策略","负缓存"],["多级缓存","写穿与写回"]],["消息",["发布订阅 Pub/Sub","Redis Streams","消息 ID"],["XADD","XREAD","消费组","ACK","Pending","裁剪"],["持久化 RDB / AOF","哨兵","集群"]]],"links":["E04","C05","I09"]},{"id":"D06","title":"文件与对象存储","rows":[["本地磁盘",["目录与权限","临时文件","原子发布","清理","文件指纹 SHA-256"],["内容寻址","硬链接去重","原件与派生件","孤立文件"],["文件锁","fsync"]],["对象存储",["Bucket","Object Key","上传下载","访问策略","短期签名链接"],["S3","OSS","MinIO","分片","生命周期","版本控制"],["跨区域复制","归档层","对象锁"]],["一致性",["元数据","文件版本","重试复用","完整性校验"],["补偿清理","对账","原件保留期限"],["内容分发","分层存储"]]],"links":["C06","G01","E03"]},{"id":"D07","title":"事务、锁与并发控制","rows":[["事务",["ACID","原子性","一致性","隔离性","持久性","BEGIN","COMMIT","ROLLBACK","事务边界"],["保存点","只读事务","长事务"],["两阶段提交 2PC"]],["隔离",["读已提交 READ COMMITTED","脏读","不可重复读","幻读","丢失更新"],["MVCC","可重复读","串行化","快照可见性"],["写偏差","SSI"]],["竞争",["竞态条件","唯一约束","条件更新","乐观锁","悲观锁","行锁"],["FOR UPDATE","SKIP LOCKED","死锁","锁超时","版本号校验"],["咨询锁 Advisory Lock","锁兼容矩阵"]],["恢复",["数据库备份","恢复校验"],["pg_dump","pg_restore","预写日志 WAL","时间点恢复 PITR"],["流复制","复制槽"]]],"links":["E01","E03","E04"]},{"id":"D08","title":"数据架构与分析","rows":[["存储选型",["关系型数据库","键值存储","对象存储"],["文档数据库 MongoDB","搜索引擎 Elasticsearch","向量数据库"],["图数据库","时序数据库","列式数据库"]],["数据管道",["数据清洗","去重","批次","数据质量"],["ETL / ELT","增量同步","数据血缘","CDC","Pandas"],["Spark","Flink","流处理"]],["分析",["指标口径","事件埋点","聚合","报表"],["OLTP","OLAP","数仓","维度表","事实表"],["数据湖","湖仓","ClickHouse"]]],"links":["G06","F06","J03"]}]},{"code":"E","name":"系统设计与可靠性","topics":[{"id":"E01","title":"并发与异步执行","rows":[["执行模型",["并发与并行","进程与线程","协程","共享状态","临界区"],["线程池","事件驱动","生产者消费者","任务调度"],["Actor","CSP"]],["同步",["互斥锁","信号量","原子操作","竞态","死锁"],["读写锁","条件变量","无锁队列"],["CAS","内存屏障"]],["资源控制",["并发上限","任务超时","取消","资源释放"],["背压","优先级","批处理","部分成功","排空"],["公平调度","饥饿","活锁"]]],"links":["A02","C01","D07"]},{"id":"E02","title":"应用架构与领域设计","rows":[["分层",["路由层","应用服务","领域逻辑","数据访问","DTO","配置"],["端口与适配器","模块依赖","接口隔离","领域事件"],["六边形架构","整洁架构"]],["业务建模",["业务规则","不变量","状态转换","职责边界"],["DDD","实体","值对象","聚合根","限界上下文"],["CQRS","事件溯源","事件风暴"]],["架构选型",["单体","模块化单体","前后端分离"],["微服务","BFF","事件驱动","插件注册","模块裁剪"],["服务网格","Serverless","微内核"]]],"links":["A08","C02","I07"]},{"id":"E03","title":"幂等、重试与容错","rows":[["幂等",["幂等键 Idempotency Key","请求去重","业务唯一性","重复提交","结果复用"],["请求指纹","去重窗口","状态机校验","并发重放"],["幂等记录回收"]],["调用失败",["超时预算","可重试异常","指数退避","随机抖动","最大次数"],["熔断","限流","降级","隔离","重试放大"],["令牌桶","漏桶","自适应限流"]],["跨系统一致性",["部分失败","补偿","对账","最终一致性"],["事务发件箱 Outbox","Inbox","可靠派发"],["Saga","TCC","分布式事务"]]],"links":["D07","E04","I02"]},{"id":"E04","title":"消息队列与持久化任务","rows":[["消息",["生产者","消费者","队列","确认 ACK","重复投递","消费幂等"],["至少一次","至多一次","顺序性","死信队列","积压"],["恰好一次语义","分区与再均衡"]],["后台任务",["Worker","任务状态","认领","租约 Lease","心跳","超时回收","失败重试"],["SKIP LOCKED","延迟队列","定时任务 Cron","优雅停机","取消确认"],["分布式调度","围栏令牌"]],["实现",["数据库轮询","持久化任务表"],["BullMQ","Redis Streams","APScheduler","队列监控"],["RabbitMQ","Kafka","Celery"]],["定时执行",["时区","重复触发","执行记录"],["错过触发补偿","互斥执行","并发实例限制"],["选主调度"]]],"links":["D05","D07","I06"]},{"id":"E05","title":"分布式系统与容量设计","rows":[["规模",["吞吐量","并发数","响应时间","峰值流量","容量估算","无状态服务"],["水平扩展","垂直扩展","读写分离","热点分片"],["一致性哈希","分库分表"]],["一致性",["强一致性","最终一致性","网络分区"],["CAP","复制延迟","主从切换","分布式锁","时钟偏差"],["共识算法 Raft","Quorum","逻辑时钟"]],["可用性",["单点故障","冗余","健康检查","故障转移"],["多副本","服务发现","负载均衡算法","容灾演练"],["多活","跨区域一致性"]]],"links":["E03","F06","F07"]},{"id":"E06","title":"业务流程与审批","rows":[["流程模型",["状态机","合法转移","前置条件","终态","撤销与退回"],["流程定义与运行实例","节点输入输出","条件分支","并行汇合"],["BPMN","DAG","流程引擎"]],["人工任务",["待办","分派","认领","冲突检测","审批决定","审计轨迹"],["超时提醒","转交","会签","职责分离"],["加签","委托审批"]],["版本",["冻结送审快照","历史决定","交付版本绑定"],["流程版本","修订链","重开审批","版本迁移"],["运行中流程迁移"]]],"links":["I06","I07","D01"]}]},{"code":"F","name":"安全、测试与交付运维","topics":[{"id":"F01","title":"身份认证与会话","rows":[["基础",["认证与授权","Session","Cookie","Bearer Token","密码哈希","注销"],["JWT","签名验证","签发者","受众","有效期","密钥轮换"],["JWKS","身份联合"]],["登录",["单点登录 SSO","OAuth 2.0","OpenID Connect OIDC","访问令牌与刷新令牌"],["授权码","PKCE","state","nonce","ID Token","Keycloak","BFF 会话"],["SAML","设备授权","Passkey"]],["会话安全",["Secure","HttpOnly","SameSite","跨站请求防护","会话过期"],["刷新并发","撤销","跨端退出","多因素认证"],["无密码认证"]]],"links":["A03","C04","F02"]},{"id":"F02","title":"应用安全、租户与隐私","rows":[["授权",["最小权限","RBAC","资源所有权","对象级授权","默认拒绝"],["ABAC","菜单与接口权限","服务身份","授权范围 Scope"],["策略引擎","行级安全 RLS"]],["租户",["组织成员关系","租户上下文","查询隔离","缓存键隔离","文件归属"],["后台任务隔离","跨服务传递","租户配额","共享库与独立库"],["租户迁移","数据驻留"]],["Web 防护",["同源策略","CORS","XSS","CSRF","SQL 注入防护","输出编码","参数化查询"],["CSP","SSRF 防护","路径隔离","上传校验","解压限制","依赖审计"],["威胁建模","供应链签名"]],["数据治理",["敏感信息 PII","数据最小化","日志脱敏","密钥管理","审计","保留与删除"],["传输与静态加密","密钥托管","访问复核"],["KMS","数据分类分级","隐私影响评估"]]],"links":["J04","G03","C06"]},{"id":"F03","title":"测试与调试","rows":[["分层",["单元测试","集成测试","API 测试","端到端 E2E","回归测试"],["契约测试","快照测试","属性测试","可访问性测试"],["变异测试","模糊测试"]],["用例",["正常与异常","边界值","等价类","断言","Fixture","Mock","测试隔离"],["Stub","Spy","参数化测试","故障注入","并发测试","覆盖率"],["测试容器","确定性时钟"]],["工具",["Node Test Runner","pytest","浏览器 DevTools","断点","调用栈"],["pytest-asyncio","Vitest","Jest","Testing Library","Playwright"],["Cypress","持续性能回归"]]],"links":["F04","J01","D07"]},{"id":"F04","title":"工程质量与 CI/CD","rows":[["质量门槛",["格式化","Lint","类型检查","自动测试","代码评审","构建验证"],["pre-commit","分支保护","变更日志","依赖扫描"],["静态安全分析","SBOM"]],["流水线",["CI","CD","阶段与任务","Runner","环境变量","凭证","构建产物"],["GitLab CI","GitHub Actions","缓存","矩阵测试","制品仓库"],["GitOps","构建溯源"]],["发布",["开发与测试及生产环境","版本标签","数据迁移","冒烟测试","回滚"],["滚动发布","灰度发布","蓝绿部署","Feature Flag"],["流量镜像","金丝雀分析"]]],"links":["A08","B07","F05"]},{"id":"F05","title":"Docker 与服务部署","rows":[["容器",["镜像","容器","Dockerfile","构建上下文","镜像层","端口","挂载","日志"],["多阶段构建","非 root 用户","缓存","信号转发"],["Namespace","cgroups","镜像清单"]],["Compose",["服务","网络","数据卷 Volume","环境配置","启动依赖","健康检查"],["profiles","重启策略","重建与数据恢复"],["资源限制"]],["边缘入口",["Nginx","反向代理","域名","HTTPS","证书续期"],["静态资源","超时","请求大小","SSE 缓冲","WebSocket 升级"],["Ingress","API Gateway"]]],"links":["A02","D06","F06"]},{"id":"F06","title":"云服务与基础设施","rows":[["云资源",["虚拟机","托管数据库","对象存储","域名","备份"],["VPC","安全组","IAM","负载均衡器","弹性伸缩","成本预算"],["多云","云函数"]],["Kubernetes",[],["Pod","Deployment","Service","Ingress","ConfigMap","Secret","探针"],["StatefulSet","Job","HPA","PVC","Helm","Operator"]],["运维",["配置分离","备份恢复","最小权限"],["RPO","RTO","恢复演练","基础设施即代码 IaC"],["Terraform","Ansible","混沌工程"]]],"links":["E05","F05","F07"]},{"id":"F07","title":"可观测性与性能","rows":[["可观测性",["结构化日志","日志级别","请求 ID","指标 Metrics","追踪 Trace","告警"],["Span","上下文传播","采样","OpenTelemetry","OTLP"],["Prometheus","Grafana","Jaeger","日志聚合"]],["性能",["延迟","吞吐","错误率","饱和度","P50 / P95 / P99","压测"],["QPS","TPS","火焰图","内存快照","瓶颈定位","基准对照"],["排队论","长稳测试"]],["运营",["健康检查","就绪与存活","异常现场","复现步骤","故障复盘"],["SLI","SLO","SLA","错误预算","值班手册"],["告警收敛","容量预测"]]],"links":["J03","E05","C01"]}]},{"code":"G","name":"文档智能、检索与 RAG","topics":[{"id":"G01","title":"文档格式与解析","rows":[["DOCX",["ZIP 容器","OOXML","word/document.xml","命名空间","body","段落 p","文本片段 run","文本 t","空段落","换行"],["表格","样式","编号","关系文件","批注","修订","页眉页脚"],["原版式回写","旧版 DOC 转换"]],["PDF",["文本型与扫描型","文本层","页面","坐标","旋转","图片"],["字体映射","阅读顺序","裁剪框","元数据","附件"],["内容流","增量更新"]],["批量导入",["CSV / Excel","模板版本","列映射","逐行校验","失败清单"],["XLSX","ZIP 包","重复行","分批写入","断点恢复"],["OLE","邮件 MSG","PPTX"]],["工具",["fflate","XML DOM"],["python-docx","PyMuPDF","pypdf","Docling","openpyxl"],["格式转换服务"]]],"links":["A04","D06","G04"]},{"id":"G02","title":"OCR、版面与多模态","rows":[["图像",["分辨率","DPI","像素坐标","缩放","旋转","裁剪"],["倾斜校正","去噪","二值化","图像质量评分"],["透视变换","超分辨率"]],["识别",["OCR","文字检测","文字识别","边界框","置信度"],["阅读顺序","版面分析","表格结构","跨页合并","重叠率 IoU"],["手写识别","印章识别","公式识别"]],["处理",["页面渲染","图文对齐","坐标换算"],["Pillow","RapidOCR","视觉语言模型 VLM","页级重试"],["ONNX Runtime","GPU 推理"]]],"links":["G01","G03","H07"]},{"id":"G03","title":"脱敏与成品复检","rows":[["识别",["敏感字段","规则检测","实体识别 NER","人工补标","误报与漏报"],["语义检测","多检测器合并","区域去重","阈值"],["上下文关联脱敏"]],["处理",["遮盖预览","内容移除","脱敏副本","原件隔离"],["文本层清理","图像处理","元数据与批注清理","附件检查"],["假名化","可逆替换"]],["复检",["文本提取复查","搜索复查","视觉复查","漏脱与过脱","版本绑定"],["异常结构拦截","抽样复核","外发记录"],["复检基准集"]]],"links":["G02","F02","E06"]},{"id":"G04","title":"抽取、证据与业务规则","rows":[["证据定位",["文件版本","解析器版本","段落 ID paragraphId","原始顺序 order","字符偏移","引用原文","页码与区域"],["跨版本重定位","文本规范化映射","引用校验"],["段落相似度对齐"]],["字段抽取",["字段定义","类型","原始值","标准化值","单位","缺失与冲突","来源"],["事实抽取","派生事实","时间窗口","可信度","LangExtract"],["跨文档实体消歧"]],["规则判定",["数字与日期比较","术语核对","规则拆解","AND / OR","否定","证据不足","转人工"],["父子规则聚合","条件依赖","规则版本","判定一致性"],["规则引擎","决策表"]],["文档比对",["原译文对齐","增删改","差异证据"],["段落错位","一对多对齐","字段一致性","修订历史"],["LCS","编辑距离","树差异"]]],"links":["H03","G05","I05"]},{"id":"G05","title":"知识摄取与分块","rows":[["知识来源",["数据加载 Loader","清洗","去重","来源 ID","元数据","权限","文档版本"],["PDF / 网页 / JSON 加载","知识库适配器","增量同步"],["连接器变更捕获"]],["分块 Chunking",["固定长度","段落分块","章节分块","Token 预算","重叠窗口","Chunk ID"],["递归切分","语义分块","父子块","标题路径","表格保留"],["上下文增强分块","延迟分块"]],["索引维护",["入库状态","增删改","失效版本","重建索引"],["批量嵌入","失败重试","内容指纹","索引切换"],["双写迁移"]]],"links":["G04","G06","G07"]},{"id":"G06","title":"搜索、Embedding 与向量索引","rows":[["词法检索",["精确匹配","分词","倒排索引","关键词检索","全文检索"],["TF-IDF","BM25","同义词","短语匹配","Elasticsearch"],["稀疏向量","字段加权"]],["向量检索",["Embedding","向量维度","向量空间","余弦相似度","Top K","元数据过滤"],["点积","欧氏距离","精确近邻","近似近邻 ANN","召回与延迟"],["量化","稀疏与稠密向量融合"]],["向量存储",["pgvector","向量列","距离排序"],["HNSW","IVFFlat","预过滤与后过滤","索引参数"],["FAISS","Milvus","Qdrant"]]],"links":["A01","D03","H01"]},{"id":"G07","title":"RAG 检索增强生成","rows":[["问句处理",["检索意图","查询规范化","权限与版本过滤"],["Query Rewrite","多查询扩展","问题分解"],["HyDE","查询路由"]],["召回排序",["候选集","混合检索 Hybrid Search","去重","重排 Rerank","上下文截断"],["RRF","Cross-Encoder","阈值","邻段扩展","多样性 MMR"],["学习排序","多路召回调权"]],["生成与引用",["上下文拼接","引用编号","证据支撑 Grounding","无证据拒答","引用回查"],["冲突证据","上下文压缩","外部知识服务","检索追踪"],["GraphRAG","Agentic RAG","多跳检索","知识图谱"]]],"links":["G05","G06","J02"]}]},{"code":"H","name":"大模型与 AI 应用","topics":[{"id":"H01","title":"机器学习与大模型原理","rows":[["数理基础",["概率","条件概率","均值","方差","向量","矩阵"],["分布","采样","相似度","梯度","损失函数"],["熵","交叉熵","贝叶斯推断"]],["机器学习",["训练与推理","监督学习","分类与回归","训练集与验证集及测试集","过拟合"],["特征","聚类","泛化","数据偏差","欠拟合"],["反向传播","优化器","强化学习"]],["Transformer",["Token","Tokenizer","上下文窗口","下一 Token 预测","Embedding"],["注意力 Attention","自注意力","位置编码","Logits","Softmax"],["多头注意力","RoPE","MoE","编码器与解码器"]]],"links":["H02","H06","G06"]},{"id":"H02","title":"模型调用与生成参数","rows":[["消息",["模型标识","消息角色","System / User / Assistant","工具消息","多轮历史","上下文长度"],["内容分段","模型能力差异","模型快照","推理预算"],["跨供应商消息转换"]],["生成",["temperature","top_p","最大输出 Token","停止原因","流式与非流式"],["采样 top_k","停止序列","重复惩罚","随机种子"],["贪心解码","束搜索"]],["调用",["SDK","API Key","请求与响应","超时","限流 429","错误分类","用量统计"],["取消","重试","批处理","请求追踪","前缀缓存"],["实时双向会话"]]],"links":["H03","H04","J03"]},{"id":"H03","title":"结构化输出与验证","rows":[["契约",["JSON Schema","object","array","enum","required","可空字段","额外属性","结构化输出"],["严格模式","模型支持子集","嵌套对象","Schema 版本"],["受约束解码"]],["验证",["JSON 解析","运行时类型校验","业务规则","引用原文核验","跨字段一致性"],["Pydantic","Zod","Ajv","错误路径","部分结果"],["流式 JSON 增量解析"]],["恢复",["拒答","截断","非法值","有限重试","修复提示","失败可见"],["重新生成","降级模型","人工回退"],["多候选一致性检查"]]],"links":["A06","C03","I02"]},{"id":"H04","title":"提示词与上下文工程","rows":[["提示词 Prompt",["指令层级","任务目标","输入边界","输出约束","正反例","Few-shot","提示词模板"],["Zero-shot","任务分解","提示词版本","模板变量","提示词回归"],["自动提示词优化"]],["上下文 Context",["Token 计数","预算分配","对话窗口","相关证据","工具结果","截断"],["滚动摘要","上下文压缩","动态装载","长文本中部信息遗漏"],["缓存友好排列","上下文卸载"]],["输出质量",["事实与推断","幻觉","歧义澄清","证据不足","拒答条件"],["自检","交叉核对","一致性采样"],["反思式修订"]]],"links":["I04","G07","J04"]},{"id":"H05","title":"模型适配与路由","rows":[["供应商",["模型客户端","统一适配接口","密钥隔离","能力声明","配置管理"],["模型注册表","OpenAI 兼容接口","Azure OpenAI","DeepSeek","DashScope"],["私有模型网关"]],["选择策略",["任务类型","上下文上限","工具支持","结构化能力","价格与延迟"],["模型路由","备用模型","降级策略","熔断","灰度对照"],["级联路由","动态负载分配"]]],"links":["I01","J03","E03"]},{"id":"H06","title":"训练、微调与推理部署","rows":[["训练与对齐",[],["预训练","指令微调 SFT","偏好对齐","数据标注","模型蒸馏"],["LoRA","QLoRA","DPO","RLHF","继续预训练"]],["推理服务",[],["本地推理","托管推理","显存","量化","批处理","KV Cache","Ollama"],["vLLM","Prefill","Decode","连续批处理","推测解码"]],["基础设施",[],[],["GPU","CUDA","张量并行","混合精度","模型格式","模型注册与发布"]],["模型生命周期",[],["训练数据版本","模型评估","模型卡","权重与许可"],["MLOps","分布式训练","模型压缩"]]],"links":["H01","J01","F06"]},{"id":"H07","title":"多模态应用","rows":[["视觉",["图片输入","图像尺寸","视觉 Token","图文证据"],["视觉问答","文档理解","区域定位","多图比较","图像生成"],["扩散模型","视觉编码器"]],["语音与视频",[],["语音识别 ASR","语音合成 TTS","时间戳","关键帧","字幕"],["端点检测 VAD","实时语音中断","说话人分离","音视频对齐"]]],"links":["G02","H02","I10"]}]},{"code":"I","name":"Agent 设计与运行","topics":[{"id":"I01","title":"Agent 基本结构与执行循环","rows":[["组成",["目标","指令","模型","工具","上下文","状态","环境","停止条件"],["自主程度","确定性工作流","Agent Harness","能力边界"],["环境模拟","自治评估"]],["执行循环",["接收任务","模型决策","工具调用","观察结果","继续或结束","最终响应"],["ReAct","执行轨迹 Trajectory","单步事件","失败分类"],["树搜索","反思循环"]],["控制",["最大步数","总时限","Token 预算","费用上限","重复调用检测"],["卡死检测","无进展终止","提前退出","取消传播"],["自适应预算"]]],"links":["H02","I02","I06"]},{"id":"I02","title":"工具调用 Tool Calling","rows":[["工具定义",["Function Calling","工具名称","描述","参数 Schema","返回契约","读写分类"],["工具注册表","Toolkit","能力发现","命名冲突","选择提示"],["动态工具检索"]],["调用协议",["tool_choice","调用 ID","参数解析","执行器","结果回填","异常映射"],["并行调用","依赖顺序","流式参数拼接","结果截断","文件引用"],["批量调用协议"]],["可信执行",["白名单","服务端校验","权限复核","超时","幂等","副作用确认","结果审计"],["速率限制","结果脱敏","输出落盘","失败补偿"],["隔离执行池"]]],"links":["H03","I03","J04"]},{"id":"I03","title":"MCP 与工具互联","rows":[["角色",["Model Context Protocol","Host","Client","Server","能力协商","生命周期"],["初始化","协议版本","会话恢复","连接管理"],["代理与聚合网关"]],["协议对象",["Tools 工具","Resources 资源","Prompts 提示模板","tools/list","tools/call"],["JSON-RPC","通知","错误响应","内容类型","分页"],["Roots","Sampling","Elicitation"]],["连接与管理",["stdio","Streamable HTTP","身份授权","MCP Inspector"],["工具挂载","名称空间","凭证隔离","连接超时","旧版 HTTP + SSE"],["动态发现","跨服务兼容"]]],"links":["C06","I02","F01"]},{"id":"I04","title":"会话与记忆","rows":[["状态范围",["用户 User","会话 Session","轮次 Turn","运行 Run","消息 Message","工作区 Workspace"],["分支对话","会话快照","上下文恢复","会话隔离"],["跨设备同步"]],["短期记忆",["消息历史","滑动窗口","工具结果","滚动摘要"],["关键事实保留","上下文裁剪","摘要失真"],["分层摘要"]],["长期记忆",["用户偏好","实体事实","写入条件","检索注入","更新与删除","用户授权"],["记忆提取","去重合并","时效","冲突处理","遗忘机制"],["情景记忆","语义记忆","程序性记忆","记忆蒸馏"]]],"links":["H04","G07","F02"]},{"id":"I05","title":"规划、路由与技能","rows":[["规划",["意图识别","任务分解","前置依赖","完成标准","澄清","重新规划"],["Plan-and-Execute","规划器与执行器","动态路由","子任务验证"],["层级规划","行动搜索"]],["技能 Skills",["技能与工具的边界","SKILL.md","元数据","触发条件","指令","参考资料","脚本"],["渐进式披露","发现与装载","依赖","版本","权限","技能包"],["技能生成","蒸馏","发布与回滚"]],["业务工具",["事实获取","知识查询","确定性计算","条件比较","证据汇总"],["规则执行计划","领域约束","冲突消解"],["组合技能"]]],"links":["I01","G04","I07"]},{"id":"I06","title":"长任务与持久化执行","rows":[["运行状态",["创建","运行","等待","成功","失败","取消","终态保护","状态持久化"],["状态迁移校验","步骤日志","心跳","超时对账","属主识别"],["分布式租约续期"]],["故障恢复",["检查点 Checkpoint","断点续跑","重试边界","已完成步骤复用","外部副作用"],["重放与重算","恢复令牌","幂等执行","跨副本取消","优雅排空"],["确定性重放","持久化执行引擎"]],["工作流",["串行","分支","循环","并行","汇合","人工暂停"],["Fan-out / Fan-in","部分失败","子流程","定时触发","运行版本"],["Temporal","可视化工作流编排"]]],"links":["E04","I09","E06"]},{"id":"I07","title":"多 Agent 与人工协作","rows":[["协作模式",["单 Agent 与多 Agent 取舍","角色分工","任务委派","结果汇总"],["Supervisor","Coordinator","Handoff","并行专家","评审者"],["群体协作","辩论式协作","A2A 协议"]],["协调",["输入输出契约","隔离上下文","共享状态","重试责任"],["消息路由","子任务预算","冲突仲裁","质量门槛","循环委派防护"],["黑板模式"]],["人工介入 HITL",["Human-in-the-loop","澄清","批准","拒绝","编辑","暂停与恢复","审批绑定"],["审批过期","防重复确认","确认后重新授权","人工接管"],["多级审核"]]],"links":["E06","I05","J02"]},{"id":"I08","title":"Agent 框架与扩展","rows":[["Agno",["Agent","Model","Instructions","Tools","Run","Session"],["Team","Workflow","Knowledge","Memory","Storage","事件流","运行钩子"],["AgentOS","框架版本适配"]],["可扩展性",["模板与实例","装配工厂","配置注入","工具注册","插件生命周期"],["Hook","Middleware","运行时能力开关","技能依赖","插件隔离"],["多发行版","扩展市场"]],["框架对照",[],["LangChain","LangGraph 状态图","OpenAI Agents SDK"],["LlamaIndex","AutoGen","CrewAI","低代码编排"]]],"links":["C03","I01","I05"]},{"id":"I09","title":"对话界面与流式运行","rows":[["事件模型",["消息增量 Delta","开始与结束事件","工具事件","引用","错误事件","运行 ID"],["事件归一化","时间线","结构化块","附件与产物 Artifact"],["多来源事件投影"]],["断线与恢复",["SSE 转发","事件缓冲","游标","重放","去重","最终结果落库"],["Redis Streams","批量回放","迟到事件","心跳","跨轮隔离"],["高频增量合并"]],["体验",["流式 Markdown","停止生成","重新生成","工具进度","引用跳转","确认卡片"],["历史还原","乐观消息","滚动锚定","长对话虚拟化"],["多端实时同步"]]],"links":["C05","D05","I06"]},{"id":"I10","title":"专用 Agent 与执行环境","rows":[["研究型",["搜索","资料筛选","证据引用","来源核对","综合报告"],["深度研究","查询迭代","矛盾信息核对","来源覆盖"],["自动研究基准"]],["编程型",["仓库上下文","文件读写","补丁 Diff","终端工具","测试反馈","人工评审"],["隔离工作区","任务分支","沙箱","依赖安装","产物归档"],["远程执行环境","虚拟机快照"]],["浏览器与桌面",[],["浏览器自动化","可访问性树","截图定位","操作确认","状态验证"],["Computer Use","视觉动作模型","环境回放"]]],"links":["I02","J04","H07"]}]},{"code":"J","name":"AI 评测、安全与运营","topics":[{"id":"J01","title":"评测集与实验管理","rows":[["样本",["黄金集","输入与预期","正确证据","正常与反例","边界样本","难例"],["标注规范","双人复核","标注一致性","合成样本","脱敏"],["主动学习","弱监督"]],["实验",["基线","变量控制","调试集与独立评测集","数据泄漏","版本固定","回归测试"],["按模板分组","重复采样","消融实验","失败样本回流"],["置信区间","显著性检验"]],["评审",["规则断言","人工评分","评分量表","LLM-as-a-Judge"],["成对比较","位置偏差","裁判校准","盲评"],["多裁判聚合"]]],"links":["F03","H03","J02"]},{"id":"J02","title":"质量指标与故障归因","rows":[["预测质量",["TP / FP / FN / TN","准确率 Accuracy","精确率 Precision","召回率 Recall","F1","漏报与误报"],["混淆矩阵","宏平均与微平均","分级权重"],["ROC","AUC","阈值校准"]],["RAG 质量",["Recall@K","Precision@K","正确证据入选率","引用正确性","忠实度","答案相关性"],["MRR","nDCG","上下文召回","检索与生成分段归因"],["无参考评测"]],["Agent 质量",["任务成功率","工具选择正确率","参数正确性","步骤数","终止原因","人工接管率"],["轨迹评测","无效调用率","恢复成功率","协作增益"],["过程奖励","长任务稳定性"]],["业务结果",["严重问题召回","人工采纳与驳回","补录率","返工率","交付耗时"],["人机对照","用户反馈闭环","线上抽样"],["A/B 实验"]]],"links":["G07","I07","J01"]},{"id":"J03","title":"LLMOps、追踪与成本","rows":[["运行追踪",["会话 ID","运行 ID","模型调用","工具调用","检索片段","版本信息","错误归因"],["OpenTelemetry","OpenInference","嵌套 Span","采样脱敏"],["轨迹可视化","漂移监测"]],["速度与费用",["输入输出 Token","计费单价","单次任务成本","首 Token 延迟 TTFT","端到端延迟"],["Token 吞吐","缓存命中","重复收费","失败成本","并发配额"],["单位成功任务成本","批量折扣"]],["运营控制",["预算上限","调用次数","租户配额","用量记录","限流","超额处理"],["额度预占与结算","对账","模型灰度","提示词回滚","告警"],["多供应商成本分摊"]]],"links":["F07","H05","I06"]},{"id":"J04","title":"Agent 安全与治理","rows":[["信任边界",["直接与间接提示注入","指令与数据分离","不可信工具输出","越权调用防护"],["知识库污染防护","记忆写入防护","来源标识","内容过滤"],["多模态输入治理","策略评估"]],["工具隔离",["最小工具集","只读默认","高风险动作确认","凭证隔离","沙箱","出站限制"],["文件路径范围","资源配额","网络白名单","运行时策略","工具变更复核"],["临时执行环境","租户级沙箱"]],["隐私与审计",["模型数据外发范围","敏感字段遮蔽","输出校验","访问记录","人工兜底"],["Guardrails","策略版本","删除与保留","审计回放","供应方边界"],["模型风险分级","治理评审"]]],"links":["F02","I02","I10"]}]}],"paths":[["B+ · 上传、去重与回查",["C06","C02","G01","D06","D07","E03","F05"]],["B+ · 下一步做 AI 校对",["G04","H02","H03","H04","J01","J02"]],["患者招募 · 文档入库与脱敏",["C03","G01","G02","G03","E04","F02"]],["患者招募 · 规则匹配与复核",["G04","I05","I02","H03","I07","E06"]],["智能工作台 · 登录与组织权限",["F01","F02","C03","E02"]],["智能工作台 · 对话断线恢复",["I01","I09","C05","D05","I06"]],["智能工作台 · 工具调用与审批",["I08","I02","I03","J04","I07","J03"]],["检索效果排查",["G05","G06","G07","H04","J02"]]]}</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const {domains, paths} = JSON.parse(el('atlas').textContent)
+const labels = ['必会','熟悉','了解']
+const topics = domains.flatMap(d => d.topics.map(t => ({...t, domain:d})))
+const getTopic = id => topics.find(t => t.id === id)
+const data = new Map()
+const key = 'project-b-plus.knowledge.v1'
+let checked = new Set(), level = -1
+const warn = () => el('storage').textContent = '无法持久保存，仅本页有效'
+try { checked = new Set(JSON.parse(localStorage.getItem(key) || '[]')) } catch { warn() }
+for(const t of topics) for(const [label,...lists] of t.rows) {
+  for(const item of lists.flat()) {
+    const id = [t.id,label,item].join('/')
+    data.set(id,data.size)
+  }
+}
+const keys = [...data.keys()]
+function progress(){
+  const n = keys.filter(id => checked.has(id)).length
+  el('count').textContent = '已勾选 ' + n + ' / ' + keys.length
+  el('progress').max = keys.length
+  el('progress').value = n
+}
+const menus = [['home','总览'],['paths','项目联读'],...domains.map(d => [d.code,d.name])]
+el('nav').innerHTML = menus.map(([id,name],i) =>
+  (i===2?'<small>知识分区</small>':'') + `<a href="#${id}">${i>1?'<b>'+id+'</b>':''}${name}</a>`).join('')
+el('mobile').innerHTML = menus.map(([id,name]) => `<option value="${id}">${name}</option>`).join('')
+el('levels').innerHTML = ['全部',...labels].map((s,i) => `<button data-level="${i-1}">${s}</button>`).join('')
+const link = id => `<a href="#${id}">${id} ${getTopic(id).title}</a>`
+const norm = s => s.toLowerCase().replace(/[\s_.\-/]+/g,'')
+function render(){
+  const terms = el('query').value.trim().split(/\s+/).map(norm).filter(Boolean)
+  const q = terms.length > 0
+  const id = location.hash.slice(1)
+  const topic = getTopic(id)
+  const group = topic?.domain || domains.find(d=>d.code===id)
+  const page = group?.code || (id==='paths'?'paths':'home')
+  const pending = el('todo').checked
+  const compact = !q && level===-1 && !pending
+  el('mobile').value = page
+  for (const a of el('nav').querySelectorAll('a')) a.classList.toggle('current', !q && a.hash==='#'+page)
+  for (const b of el('levels').children) b.setAttribute('aria-pressed', Number(b.dataset.level)===level)
+  const main = el('content')
+  if(compact && page==='home'){
+    main.innerHTML = `<div class="crumb">PROJECT B+　 /　 知识目录</div><h1>全栈与 Agent 知识地图</h1>
+      <p class="hint">${domains.length} 个大类 · ${topics.length} 个专题　选择专题逐项自检，或从<a href="#paths">项目联读</a>进入。</p>
+      <div class="grid">${domains.map(d=>`<article><h2><b class="code">${d.code}</b><a href="#${d.code}">${d.name}</a><small>${d.topics.length} 个专题</small></h2>
+      <div class="branch">${d.topics.map(t=>`<a href="#${t.id}"><span class="code">${t.id}</span>${t.title}</a>`).join('')}</div></article>`).join('')}</div>`
+    return
+  }
+  if(compact && page==='paths'){
+    main.innerHTML = '<h1>项目联读</h1><p class="hint">按场景串起不同领域，箭头表示建议阅读顺序。</p>' +
+      paths.map(([name,ids])=>`<article><h2>${name}</h2><div class="path">${ids.map(link).join(' → ')}</div></article>`).join('')
+    return
+  }
+  const scope = q || !group ? topics : topic ? [topic] : topics.filter(t=>t.domain===group)
+  let n = 0
+  const cards = scope.map(t=>{
+    const d = t.domain
+    const rows = t.rows.map(([label,...lists])=>{
+      const path = norm([d.name,t.id,t.title,label].join(' '))
+      const required = terms.filter(term => !path.includes(term))
+      const parts = lists.map((list,l)=>{
+        if(level!==-1 && l!==level) return ''
+        const items = list.map(item=>{
+          const key = [t.id,label,item].join('/')
+          const done = checked.has(key)
+          if((pending && done) || !required.every(term=>norm(item).includes(term))) return ''
+          n++
+          return `<label><input type="checkbox" data-item="${data.get(key)}" ${done?'checked':''}>${item}</label>`
+        }).join('')
+        return items ? `<div class="line"><span class="tag t${l}">${labels[l]}</span><div class="items">${items}</div></div>` : ''
+      }).join('')
+      return parts ? `<section class="row"><strong>${label}</strong><div>${parts}</div></section>` : ''
+    }).join('')
+    return rows ? `<article><div class="crumb"><a href="#home">总览</a>　/　<a href="#${d.code}">${d.name}</a></div>
+      <h2><a href="#${t.id}"><span class="code">${t.id}</span>${t.title}</a></h2>${rows}
+      <div class="more">关联专题 ${t.links.map(link).join('')}</div></article>` : ''
+  }).join('')
+  const heading = q ? '全局搜索' : group?.name || '全部知识点'
+  main.innerHTML = `<h1>${heading}</h1><p class="hint">${n} 项　必会 · 独立排错　 熟悉 · 能读能改　 了解 · 知道用途</p>` +
+    (cards || '<p>当前条件下没有条目。<a href="#home">返回总览</a></p>')
+}
+function navigate(){
+  el('query').value = ''
+  el('todo').checked = false
+  level = -1
+  render()
+  window.scrollTo(0,0)
+}
+addEventListener('hashchange',navigate)
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a')
+  if(a && a.hash===location.hash) navigate()
+})
+el('mobile').onchange = e => {location.hash=e.target.value; navigate()}
+el('levels').onclick = e=>{
+  if(e.target.dataset.level===undefined) return
+  level = Number(e.target.dataset.level)
+  render()
+  window.scrollTo(0,0)
+}
+el('query').oninput = el('todo').onchange = () => {render(); window.scrollTo(0,0)}
+el('content').onchange = e=>{
+  const id = keys[Number(e.target.dataset.item)]
+  if(!id) return
+  if(e.target.checked) checked.add(id); else checked.delete(id)
+  try { localStorage.setItem(key,JSON.stringify([...checked])) } catch { warn() }
+  progress()
+  if(el('todo').checked) render()
+}
+progress()
+render()
+</script>
+</html>
